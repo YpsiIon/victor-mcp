@@ -1,0 +1,27 @@
+# Copy to wrangler.toml and fill in your own values. Never commit the real file.
+name = "victor-mcp"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+workers_dev = false
+preview_urls = false
+
+routes = [{ pattern = "victor-mcp.example.com", custom_domain = true }]
+
+# The ONLY data binding: a read-only RPC entrypoint. No D1, no HTTP API.
+[[services]]
+binding = "FINANCE"
+service = "midas"
+entrypoint = "ReadOnly"
+
+[[kv_namespaces]]
+binding = "OAUTH_KV"
+id = "<your-kv-id>"
+
+[vars]
+DEMO_MODE = "false"
+EXPOSE_COMMENTS = "true"
+
+[observability]
+enabled = true
